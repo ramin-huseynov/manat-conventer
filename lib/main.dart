@@ -29,7 +29,13 @@ class _HomePageState extends State<HomePage> {
     String usdText = 'Hələ yüklənməyib';
 
   Future<void> yukle() async {
-    final url = Uri.parse('https://www.cbar.az/currencies/20.11.2026.xml');
+
+    final indi = DateTime.now();
+    final gun = indi.day.toString().padLeft(2, '0');
+    final ay = indi.month.toString().padLeft(2, '0');
+    final tarix = '$gun.$ay.${indi.year}';
+
+    final url = Uri.parse('https://www.cbar.az/currencies/$tarix.xml');
         final response = await http.get(url);
     final document = XmlDocument.parse(utf8.decode(response.bodyBytes));
 
@@ -39,7 +45,7 @@ class _HomePageState extends State<HomePage> {
     final value = usd.getElement('Value')!.innerText.trim();
 
     setState(() {
-      usdText = '1 USD = $value AZN';
+            usdText = '1 USD = $value AZN ($tarix)';
     });
   }
 
