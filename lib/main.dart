@@ -32,6 +32,8 @@ class HomePage extends StatefulWidget {
 class _HomePageState extends State<HomePage> {
       List<Currency> currencies = [];
 
+        bool yuklenir = true;
+
         @override
   void initState() {
     super.initState();
@@ -39,6 +41,7 @@ class _HomePageState extends State<HomePage> {
   }
 
   Future<void> yukle() async {
+        await Future.delayed(const Duration(seconds: 2));
     final indi = DateTime.now();
     final gun = indi.day.toString().padLeft(2, '0');
     final ay = indi.month.toString().padLeft(2, '0');
@@ -60,6 +63,7 @@ class _HomePageState extends State<HomePage> {
 
     setState(() {
       currencies = yeni;
+      yuklenir = false;
     });
 
     
@@ -67,6 +71,13 @@ class _HomePageState extends State<HomePage> {
 
  @override
   Widget build(BuildContext context) {
+        if (yuklenir) {
+      return const Scaffold(
+        body: Center(
+          child: CircularProgressIndicator(),
+        ),
+      );
+    }
     return Scaffold(
       body: SafeArea(
         child: Column(
