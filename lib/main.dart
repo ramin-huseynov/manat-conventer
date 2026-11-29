@@ -13,8 +13,11 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
-      home: HomePage(),
+    return  MaterialApp(
+      theme: ThemeData.dark().copyWith(
+        scaffoldBackgroundColor: Colors.black,
+      ),
+      home: const HomePage(),
     );
   }
 }
@@ -27,8 +30,13 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-    String usdText = 'Hələ yüklənməyib';
       List<Currency> currencies = [];
+
+        @override
+  void initState() {
+    super.initState();
+    yukle();
+  }
 
   Future<void> yukle() async {
     final indi = DateTime.now();
@@ -52,7 +60,6 @@ class _HomePageState extends State<HomePage> {
 
     setState(() {
       currencies = yeni;
-      usdText = '${currencies.length} valyuta. Birincisi: ${currencies.first.name}';
     });
 
     
@@ -64,19 +71,21 @@ class _HomePageState extends State<HomePage> {
       body: SafeArea(
         child: Column(
           children: [
-            Text(usdText),
-            ElevatedButton(
-              onPressed: yukle,
-              child: const Text('Yüklə'),
-            ),
+            
             Expanded(
               child: ListView.builder(
                 itemCount: currencies.length,
                 itemBuilder: (context, index) {
                   final currency = currencies[index];
                   return ListTile(
-                    title: Text(currency.name),
-                    trailing: Text('${currency.value} AZN'),
+                    title: Text(
+                      currency.name,
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                    ),
+                    trailing: Text(
+                      '${currency.value} AZN',
+                      style: const TextStyle(fontWeight: FontWeight.bold),
+                      ),
 
                   );
                 },
