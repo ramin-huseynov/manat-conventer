@@ -33,6 +33,7 @@ class _HomePageState extends State<HomePage> {
       List<Currency> currencies = [];
 
         bool yuklenir = true;
+        bool xeta = false;
 
         @override
   void initState() {
@@ -40,33 +41,37 @@ class _HomePageState extends State<HomePage> {
     yukle();
   }
 
-  Future<void> yukle() async {
-        await Future.delayed(const Duration(seconds: 2));
-    final indi = DateTime.now();
-    final gun = indi.day.toString().padLeft(2, '0');
-    final ay = indi.month.toString().padLeft(2, '0');
-    final tarix = '$gun.$ay.${indi.year}';
+    Future<void> yukle() async {
+    try {
+      final indi = DateTime.now();
+      final gun = indi.day.toString().padLeft(2, '0');
+      final ay = indi.month.toString().padLeft(2, '0');
+      final tarix = '$gun.$ay.${indi.year}';
 
-    final url = Uri.parse('https://www.cbar.az/currencies/$tarix.xml');
-    final response = await http.get(url);
-    final document = XmlDocument.parse(utf8.decode(response.bodyBytes));
+      final url = Uri.parse('https://www.cbar.az/currencies/$tarix.xml');
+      final response = await http.get(url);
+      final document = XmlDocument.parse(utf8.decode(response.bodyBytes));
 
-    final xarici = document
-        .findAllElements('ValType')
-        .firstWhere((element) => element.getAttribute('Type') == 'Xarici valyutalar');
+      final xarici = document
+          .findAllElements('ValType')
+          .firstWhere((element) => element.getAttribute('Type') == 'Xarici valyutalar');
 
-    final List<Currency> yeni = [];
+      final List<Currency> yeni = [];
 
-    for (final element in xarici.findElements('Valute')) {
-      yeni.add(Currency.fromXml(element));
+      for (final element in xarici.findElements('Valute')) {
+        yeni.add(Currency.fromXml(element));
+      }
+
+      setState(() {
+        currencies = yeni;
+        yuklenir = false;
+      });
+    } catch (e) {
+      setState(() {
+        yuklenir = false;
+        xeta = true;
+      });
     }
-
-    setState(() {
-      currencies = yeni;
-      yuklenir = false;
-    });
-
-    
   }
 
  @override
@@ -75,6 +80,28 @@ class _HomePageState extends State<HomePage> {
       return const Scaffold(
         body: Center(
           child: CircularProgressIndicator(),
+        ),
+      );
+    }
+        if (xeta) {
+      return  Scaffold(
+        body: Center(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Text('Melumat yuklenmedi. Internet baglantisini yeniden yoxlayin.'),
+              ElevatedButton(
+                onPressed: (){
+                  setState(() {
+                    yuklenir = true;
+                    xeta = false;
+                  });
+                  yukle();
+                },
+                child: const Text('Yeniden cehd et'),
+              ),
+            ],
+          ),
         ),
       );
     }
