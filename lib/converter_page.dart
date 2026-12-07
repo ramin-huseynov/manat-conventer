@@ -15,6 +15,8 @@ class _ConverterPageState extends State<ConverterPage> {
   List<Currency> currencies = [];
   bool yuklenir = true;
   bool xeta = false;
+  Currency? birinci;
+  Currency? ikinci;
 
   @override
   void initState() {
@@ -80,6 +82,38 @@ class _ConverterPageState extends State<ConverterPage> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
+                        DropdownButton<Currency>(
+              value: birinci,
+              hint: const Text('Valyuta seçin'),
+              items: [
+                for (final currency in currencies)
+                  DropdownMenuItem(
+                    value: currency,
+                    child: Text(currency.name),
+                  ),
+              ],
+              onChanged: (secilen) {
+                setState(() {
+                  birinci = secilen;
+                });
+              },
+            ),
+                        DropdownButton<Currency>(
+              value: ikinci,
+              hint: const Text('Valyuta seçin'),
+              items: [
+                for (final currency in currencies)
+                  DropdownMenuItem(
+                    value: currency,
+                    child: Text(currency.name),
+                  ),
+              ],
+              onChanged: (secilen) {
+                setState(() {
+                  ikinci = secilen;
+                });
+              },
+            ),
             Text('${currencies.length} valyuta yükləndi'),
             ElevatedButton(
               onPressed: () {
