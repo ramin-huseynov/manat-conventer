@@ -26,6 +26,33 @@ class _ConverterPageState extends State<ConverterPage> {
     yukle();
   }
 
+    void cevir() {
+    final secilenBirinci = birinci;
+    final secilenIkinci = ikinci;
+    final yazilan = double.tryParse(mebleg.text.replaceAll(',', '.'));
+
+    if (secilenBirinci == null || secilenIkinci == null) {
+      setState(() {
+        netice = 'Hər iki valyutanı seçin';
+      });
+      return;
+    }
+
+    if (yazilan == null) {
+      setState(() {
+        netice = 'Düzgün məbləğ yazın';
+      });
+      return;
+    }
+
+    final manatla = yazilan * secilenBirinci.value / secilenBirinci.nominal;
+    final hedef = manatla / (secilenIkinci.value / secilenIkinci.nominal);
+
+    setState(() {
+      netice = '${hedef.toStringAsFixed(2)} ${secilenIkinci.code}';
+    });
+  }
+
     @override
   void dispose() {
     mebleg.dispose();
@@ -130,11 +157,7 @@ class _ConverterPageState extends State<ConverterPage> {
               ),
             ),
                         ElevatedButton(
-              onPressed: () {
-                setState(() {
-                  netice = 'Yazdın: ${mebleg.text}';
-                });
-              },
+              onPressed: cevir,
               child: const Text('Çevir'),
             ),
             Text(netice),
