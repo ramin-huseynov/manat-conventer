@@ -1,8 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:http/http.dart' as http;
-import 'dart:convert';
-import 'package:xml/xml.dart';
+
 import 'currency.dart';
+import 'currency_service.dart';
 
 void main() {
   runApp(const MyApp());
@@ -17,19 +16,19 @@ class MyApp extends StatelessWidget {
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: Colors.black,
       ),
-      home: const HomePage(),
+      home: const CurrencyListPage(),
     );
   }
 }
 
-class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+class CurrencyListPage extends StatefulWidget {
+  const CurrencyListPage({super.key});
 
   @override
-  State<HomePage> createState() => _HomePageState();
+  State<CurrencyListPage> createState() => _CurrencyListPageState();
 }
 
-class _HomePageState extends State<HomePage> {
+class _CurrencyListPageState extends State<CurrencyListPage> {
       List<Currency> currencies = [];
 
         bool yuklenir = true;
@@ -41,26 +40,9 @@ class _HomePageState extends State<HomePage> {
     yukle();
   }
 
-    Future<void> yukle() async {
+  Future<void> yukle() async {
     try {
-      final indi = DateTime.now();
-      final gun = indi.day.toString().padLeft(2, '0');
-      final ay = indi.month.toString().padLeft(2, '0');
-      final tarix = '$gun.$ay.${indi.year}';
-
-      final url = Uri.parse('https://www.cbar.az/currencies/$tarix.xml');
-      final response = await http.get(url);
-      final document = XmlDocument.parse(utf8.decode(response.bodyBytes));
-
-      final xarici = document
-          .findAllElements('ValType')
-          .firstWhere((element) => element.getAttribute('Type') == 'Xarici valyutalar');
-
-      final List<Currency> yeni = [];
-
-      for (final element in xarici.findElements('Valute')) {
-        yeni.add(Currency.fromXml(element));
-      }
+      final yeni = await fetchCurrencies();
 
       setState(() {
         currencies = yeni;
