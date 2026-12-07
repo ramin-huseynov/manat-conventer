@@ -11,6 +11,8 @@ Future<List<Currency>> fetchCurrencies() async {
   final ay = indi.month.toString().padLeft(2, '0');
   final tarix = '$gun.$ay.${indi.year}';
 
+
+
   final url = Uri.parse('https://www.cbar.az/currencies/$tarix.xml');
   final response = await http.get(url);
   final document = XmlDocument.parse(utf8.decode(response.bodyBytes));
@@ -27,3 +29,9 @@ Future<List<Currency>> fetchCurrencies() async {
 
   return yeni;
 }
+  const manat = Currency(
+  code: 'AZN',
+  name: 'Azərbaycan manatı',
+  nominal: 1,
+  value: 1.0,
+);
