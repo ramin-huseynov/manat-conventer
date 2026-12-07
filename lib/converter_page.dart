@@ -17,11 +17,18 @@ class _ConverterPageState extends State<ConverterPage> {
   bool xeta = false;
   Currency? birinci;
   Currency? ikinci;
+  final TextEditingController mebleg = TextEditingController();
 
   @override
   void initState() {
     super.initState();
     yukle();
+  }
+
+    @override
+  void dispose() {
+    mebleg.dispose();
+    super.dispose();
   }
 
   Future<void> yukle() async {
@@ -113,6 +120,13 @@ class _ConverterPageState extends State<ConverterPage> {
                   ikinci = secilen;
                 });
               },
+            ),
+                        TextField(
+              controller: mebleg,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              decoration: const InputDecoration(
+                labelText: 'Məbləğ',
+              ),
             ),
             Text('${currencies.length} valyuta yükləndi'),
             ElevatedButton(
