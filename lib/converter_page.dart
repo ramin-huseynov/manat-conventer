@@ -18,6 +18,7 @@ class _ConverterPageState extends State<ConverterPage> {
   Currency? birinci;
   Currency? ikinci;
   final TextEditingController mebleg = TextEditingController();
+    String netice = '';
 
   @override
   void initState() {
@@ -128,7 +129,15 @@ class _ConverterPageState extends State<ConverterPage> {
                 labelText: 'Məbləğ',
               ),
             ),
-            Text('${currencies.length} valyuta yükləndi'),
+                        ElevatedButton(
+              onPressed: () {
+                setState(() {
+                  netice = 'Yazdın: ${mebleg.text}';
+                });
+              },
+              child: const Text('Çevir'),
+            ),
+            Text(netice),
             ElevatedButton(
               onPressed: () {
                 Navigator.push(
