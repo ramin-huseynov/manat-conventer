@@ -40,8 +40,10 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
   @override
   Widget build(BuildContext context) {
     if (yuklenir) {
-      return const Scaffold(
+      return Scaffold(
+        appBar: AppBar(title: Text('Valyutalar')),
         body: Center(
+
           child: CircularProgressIndicator(),
         ),
       );
@@ -49,6 +51,7 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
 
     if (xeta) {
       return Scaffold(
+        appBar: AppBar(title: const Text('Valyutalar')),
         body: Center(
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -71,6 +74,7 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
     }
 
     return Scaffold(
+      appBar: AppBar(title: const Text('Valyutalar')),
       body: SafeArea(
         child: Column(
           children: [
