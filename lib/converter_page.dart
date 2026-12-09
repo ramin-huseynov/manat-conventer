@@ -66,6 +66,8 @@ class _ConverterPageState extends State<ConverterPage> {
 
       setState(() {
         currencies = yeni;
+        birinci = yeni.firstWhere((currency) => currency.code == 'USD');
+        ikinci = manat;
         yuklenir = false;
       });
     } catch (e) {
@@ -112,7 +114,20 @@ class _ConverterPageState extends State<ConverterPage> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Konvertor')),
+      appBar: AppBar(title: const Text('Konvertor'),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.list),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const CurrencyListPage()),
+              );
+            },
+          ),
+        ],
+      ),
+      
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -121,7 +136,7 @@ class _ConverterPageState extends State<ConverterPage> {
           children: [
                         DropdownButton<Currency>(
               value: birinci,
-              hint: const Text('Valyuta seçin'),
+              hint: const Text('Hansı valyutadan'),
               items: [
                 for (final currency in currencies)
                   DropdownMenuItem(
@@ -136,9 +151,19 @@ class _ConverterPageState extends State<ConverterPage> {
               },
             ),
                         const SizedBox(height: 16),
+                                    IconButton(
+              icon: const Icon(Icons.swap_vert),
+              onPressed: () {
+                setState(() {
+                  final muveqqeti = birinci;
+                  birinci = ikinci;
+                  ikinci = muveqqeti;
+                });
+              },
+            ),
                         DropdownButton<Currency>(
               value: ikinci,
-              hint: const Text('Valyuta seçin'),
+              hint: const Text('Hansı valyutaya'),
               items: [
                 for (final currency in currencies)
                   DropdownMenuItem(
@@ -174,15 +199,7 @@ class _ConverterPageState extends State<ConverterPage> {
                 fontWeight: FontWeight.bold,
               )),
 
-            ElevatedButton(
-              onPressed: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const CurrencyListPage()),
-                );
-              },
-              child: const Text('Valyuta siyahısı'),
-            ),
+           
           ],
         ),
       ),
