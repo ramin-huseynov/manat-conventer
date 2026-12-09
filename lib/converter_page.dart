@@ -113,9 +113,11 @@ class _ConverterPageState extends State<ConverterPage> {
 
     return Scaffold(
       appBar: AppBar(title: const Text('Konvertor')),
-      body: Center(
+      body: Padding(
+        padding: const EdgeInsets.all(16),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
                         DropdownButton<Currency>(
               value: birinci,
@@ -133,6 +135,7 @@ class _ConverterPageState extends State<ConverterPage> {
                 });
               },
             ),
+                        const SizedBox(height: 16),
                         DropdownButton<Currency>(
               value: ikinci,
               hint: const Text('Valyuta seçin'),
@@ -149,6 +152,7 @@ class _ConverterPageState extends State<ConverterPage> {
                 });
               },
             ),
+                        const SizedBox(height: 16),
                         TextField(
               controller: mebleg,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
@@ -156,10 +160,12 @@ class _ConverterPageState extends State<ConverterPage> {
                 labelText: 'Məbləğ',
               ),
             ),
+                        const SizedBox(height: 16),
                         ElevatedButton(
               onPressed: cevir,
               child: const Text('Çevir'),
             ),
+                        const SizedBox(height: 16),
             Text(netice),
             ElevatedButton(
               onPressed: () {
