@@ -166,7 +166,14 @@ class _ConverterPageState extends State<ConverterPage> {
               child: const Text('Çevir'),
             ),
                         const SizedBox(height: 16),
-            Text(netice),
+            Text(
+              netice,
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 25,
+                fontWeight: FontWeight.bold,
+              )),
+
             ElevatedButton(
               onPressed: () {
                 Navigator.push(
