@@ -18,7 +18,7 @@ class _ConverterPageState extends State<ConverterPage> {
   Currency? birinci;
   Currency? ikinci;
   final TextEditingController mebleg = TextEditingController();
-    String netice = '';
+  String netice = '';
 
   @override
   void initState() {
@@ -26,7 +26,7 @@ class _ConverterPageState extends State<ConverterPage> {
     yukle();
   }
 
-    void cevir() {
+  void cevir() {
     final secilenBirinci = birinci;
     final secilenIkinci = ikinci;
     final yazilan = double.tryParse(mebleg.text.replaceAll(',', '.'));
@@ -53,7 +53,7 @@ class _ConverterPageState extends State<ConverterPage> {
     });
   }
 
-    @override
+  @override
   void dispose() {
     mebleg.dispose();
     super.dispose();
@@ -81,11 +81,9 @@ class _ConverterPageState extends State<ConverterPage> {
   @override
   Widget build(BuildContext context) {
     if (yuklenir) {
-      return  Scaffold(
+      return Scaffold(
         appBar: AppBar(title: Text('Konvertor')),
-        body: Center(
-          child: CircularProgressIndicator(),
-        ),
+        body: Center(child: CircularProgressIndicator()),
       );
     }
 
@@ -114,103 +112,107 @@ class _ConverterPageState extends State<ConverterPage> {
     }
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Konvertor'),
+      appBar: AppBar(
+        title: const Text('Konvertor'),
         actions: [
           IconButton(
             icon: const Icon(Icons.list),
             onPressed: () {
               Navigator.push(
                 context,
-                MaterialPageRoute(builder: (context) => const CurrencyListPage()),
+                MaterialPageRoute(
+                  builder: (context) => const CurrencyListPage(),
+                ),
               );
             },
           ),
         ],
       ),
-      
+
       body: Padding(
         padding: const EdgeInsets.all(16),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-                        DropdownButton<Currency>(
-              value: birinci,
-              hint: const Text('Hansı valyutadan'),
-              items: [
-                for (final currency in currencies)
-                  DropdownMenuItem(
-                    value: currency,
-                    child: Text(currency.name),
-                  ),
-              ],
-              onChanged: (secilen) {
-                setState(() {
-                  birinci = secilen;
-                });
-              },
-            ),
-                        const SizedBox(height: 16),
-                                    IconButton(
-              icon: const Icon(Icons.swap_vert),
-              onPressed: () {
-                setState(() {
-                  final muveqqeti = birinci;
-                  birinci = ikinci;
-                  ikinci = muveqqeti;
-                });
-              },
-            ),
-                        DropdownButton<Currency>(
-              value: ikinci,
-              hint: const Text('Hansı valyutaya'),
-              items: [
-                for (final currency in currencies)
-                  DropdownMenuItem(
-                    value: currency,
-                    child: Text(currency.name),
-                  ),
-              ],
-              onChanged: (secilen) {
-                setState(() {
-                  ikinci = secilen;
-                });
-              },
-            ),
-                        const SizedBox(height: 16),
-                        TextField(
-              controller: mebleg,
-              keyboardType: const TextInputType.numberWithOptions(decimal: true),
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 25,
-                fontWeight: FontWeight.bold,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              DropdownButton<Currency>(
+                value: birinci,
+                hint: const Text('Hansı valyutadan'),
+                items: [
+                  for (final currency in currencies)
+                    DropdownMenuItem(
+                      value: currency,
+                      child: Text(currency.name),
+                    ),
+                ],
+                onChanged: (secilen) {
+                  setState(() {
+                    birinci = secilen;
+                  });
+                },
+              ),
+              const SizedBox(height: 16),
+              IconButton(
+                icon: const Icon(Icons.swap_vert),
+                onPressed: () {
+                  setState(() {
+                    final muveqqeti = birinci;
+                    birinci = ikinci;
+                    ikinci = muveqqeti;
+                  });
+                },
+              ),
+              DropdownButton<Currency>(
+                value: ikinci,
+                hint: const Text('Hansı valyutaya'),
+                items: [
+                  for (final currency in currencies)
+                    DropdownMenuItem(
+                      value: currency,
+                      child: Text(currency.name),
+                    ),
+                ],
+                onChanged: (secilen) {
+                  setState(() {
+                    ikinci = secilen;
+                  });
+                },
+              ),
+              const SizedBox(height: 16),
+              TextField(
+                controller: mebleg,
+                keyboardType: const TextInputType.numberWithOptions(
+                  decimal: true,
+                ),
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 25,
+                  fontWeight: FontWeight.bold,
+                ),
+
+                decoration: const InputDecoration(
+                  labelText: 'Məbləğ',
+                  border: OutlineInputBorder(),
+                ),
               ),
 
-              
-              decoration: const InputDecoration(
-                labelText: 'Məbləğ',
-                border: OutlineInputBorder(),
+              const SizedBox(height: 16),
+              ElevatedButton(
+                onPressed: cevir,
+                child: const Text('Çevir', style: TextStyle(fontSize: 25)),
               ),
-            ),
-                        
-                        const SizedBox(height: 16),
-                        ElevatedButton(
-              onPressed: cevir,
-              child: const Text('Çevir',
-              style: TextStyle(fontSize: 25)),
-            ),
-                        const SizedBox(height: 40),
-            Text(
-              netice,
-              textAlign: TextAlign.center,
-              style: const TextStyle(
-                fontSize: 25,
-                fontWeight: FontWeight.bold,
-              )),
-
-           
-          ],
+              const SizedBox(height: 40),
+              Text(
+                netice,
+                textAlign: TextAlign.center,
+                style: const TextStyle(
+                  fontSize: 25,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );
