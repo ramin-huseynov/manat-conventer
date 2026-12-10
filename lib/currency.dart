@@ -17,7 +17,11 @@ class Currency {
     factory Currency.fromXml(XmlElement element) {
     return Currency(
       code: element.getAttribute('Code')!,
-      name: element.getElement('Name')!.innerText.trim(),
+      name: element
+      .getElement('Name')!
+      .innerText
+      .trim()
+      .replaceFirst(RegExp(r'^\d+\s*'), ''), //
       nominal: int.parse(element.getElement('Nominal')!.innerText.trim()),
       value: double.parse(element.getElement('Value')!.innerText.trim()),
     );

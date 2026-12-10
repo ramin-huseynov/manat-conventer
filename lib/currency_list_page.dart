@@ -88,6 +88,7 @@ class _CurrencyListPageState extends State<CurrencyListPage> {
                       currency.name,
                       style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
+                                        subtitle: Text('${currency.nominal} ${currency.code}'),
                     trailing: Text(
                       '${currency.value} AZN',
                       style: const TextStyle(fontWeight: FontWeight.bold),

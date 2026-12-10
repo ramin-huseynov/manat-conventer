@@ -181,16 +181,26 @@ class _ConverterPageState extends State<ConverterPage> {
                         TextField(
               controller: mebleg,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              textAlign: TextAlign.center,
+              style: const TextStyle(
+                fontSize: 25,
+                fontWeight: FontWeight.bold,
+              ),
+
+              
               decoration: const InputDecoration(
                 labelText: 'Məbləğ',
+                border: OutlineInputBorder(),
               ),
             ),
+                        
                         const SizedBox(height: 16),
                         ElevatedButton(
               onPressed: cevir,
-              child: const Text('Çevir'),
+              child: const Text('Çevir',
+              style: TextStyle(fontSize: 25)),
             ),
-                        const SizedBox(height: 16),
+                        const SizedBox(height: 40),
             Text(
               netice,
               textAlign: TextAlign.center,
